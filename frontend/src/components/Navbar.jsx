@@ -1,14 +1,17 @@
 import React, { useContext, useState } from 'react'
 import {assets} from "../assets/assets"
-import {Link, NavLink, useLocation, useNavigate} from "react-router-dom"
+import {Link, NavLink, useLocation, useNavigate, useMatch} from "react-router-dom"
 import { AppContext } from '../context/AppContext'
 import { toast } from 'react-toastify'
 
 const Navbar = () => {
   const {token,setToken,userData}=useContext(AppContext)
   const navigate=useNavigate()
-   const location = useLocation()
+  const location = useLocation()
   const [showMenu,setShowMenu]=useState(false)
+
+  // Robust check for homepage across different environments (including base subdirectory pathnames or index.html)
+  const isHomePage = useMatch('/') || location.pathname === '/' || location.pathname === '/index.html' || location.pathname.endsWith('/sehat360') || location.pathname.endsWith('/sehat360/');
 
   const logout=()=>{
     if(token){
@@ -45,7 +48,7 @@ const Navbar = () => {
       </ul>
 
       {/* ✅ Admin Panel Button - show only on home page  */}
-        {location.pathname === '/' && (
+        {isHomePage && (
           <button
             onClick={() => window.open('https://sehat360-admin.vercel.app', '_blank')}
             className='bg-primary text-white text-xs px-4 py-2 rounded-full hover:bg-gray-700 hidden md:block'
@@ -84,9 +87,20 @@ const Navbar = () => {
       </div>
       <ul className='flex flex-col items-center gap-2 mt-5 px-5 text-lg font-medium'>
         <NavLink onClick={()=>setShowMenu(false)} to='/'><p className='px-4 py-2 rounded-lg inline-block'>HOME</p></NavLink>
-         <NavLink onClick={()=>setShowMenu(false)} to='/doctors'><p className='px-4 py-2 rounded-lg inline-block'>ALL DOCTORS</p></NavLink>
-          <NavLink onClick={()=>setShowMenu(false)} to='/about'><p className='px-4 py-2 rounded-lg inline-block'>ABOUT</p></NavLink>
-           <NavLink onClick={()=>setShowMenu(false)} to='/contact'><p className='px-4 py-2 rounded-lg inline-block'>CONTACT</p></NavLink>
+        <NavLink onClick={()=>setShowMenu(false)} to='/doctors'><p className='px-4 py-2 rounded-lg inline-block'>ALL DOCTORS</p></NavLink>
+        <NavLink onClick={()=>setShowMenu(false)} to='/about'><p className='px-4 py-2 rounded-lg inline-block'>ABOUT</p></NavLink>
+        <NavLink onClick={()=>setShowMenu(false)} to='/contact'><p className='px-4 py-2 rounded-lg inline-block'>CONTACT</p></NavLink>
+        {isHomePage && (
+          <button
+            onClick={() => {
+              setShowMenu(false);
+              window.open('https://sehat360-admin.vercel.app', '_blank');
+            }}
+            className='bg-primary text-white text-xs px-6 py-2 rounded-full hover:bg-gray-700 mt-2'
+          >
+            Admin Panel
+          </button>
+        )}
       </ul>
      </div>
     </div>
