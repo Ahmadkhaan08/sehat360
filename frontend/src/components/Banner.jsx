@@ -16,13 +16,15 @@ const Banner = () => {
           <p className="mt-4">With 100+ Trusted Doctors</p>
         </div>
         {token && userData ? (
-          <a
-            className="flex items-center gap-2 bg-white px-8 py-3 rounded-full text-[#595959] text-sm m-auto md:m-0 hover:scale-105 transition-all duration-300 "
-            href="#speciality"
-          >
-            Book Appointment{" "}
-            <img className="w-3" src={assets.arrow_icon} alt="" />
-          </a>
+          <button className="mt-3">
+            <a
+              className="flex w- items-center gap-2 bg-white px-8 py-3 rounded-full text-[#595959] text-sm m-auto md:m-0 hover:scale-105 transition-all duration-300 "
+              href="#speciality"
+            >
+              Book Appointment{" "}
+              <img className="w-3" src={assets.arrow_icon} alt="" />
+            </a>
+          </button>
         ) : (
           <button
             onClick={() => {
